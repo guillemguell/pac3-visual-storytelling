@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PAC 3 - Storytelling</title>
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: #fff;
+    }
+
+    /* =========================
+       CONTENIDOR
+       ========================= */
+
+    .container {
+      height: 100vh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    /* =========================
+       SLIDES
+       ========================= */
+
+    .slide {
+      height: 100vh;
+      min-height: 100vh;
+      scroll-snap-align: start;
+      box-sizing: border-box;
+    }
+
+    /* =========================
+       PORTADA
+       ========================= */
+
+    .title-slide {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      background: linear-gradient(135deg, #00008b, #00004d);
+
+      color: white;
+      position: relative;
+      text-align: center;
+
+      padding: 40px;
+    }
+
+    .title-slide h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .subtitle {
+      margin-top: 24px;
+      font-size: 18px;
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+
+    .author {
+      position: absolute;
+      right: 60px;
+      bottom: 80px;
+
+      text-align: right;
+      font-size: 16px;
+      line-height: 1.5;
+      opacity: 0.95;
+    }
+
+    /* =========================
+       SLIDES DE GRÀFIQUES
+       ========================= */
+
+    .chart-slide {
+      padding: 16px;
+    }
+
+    .viz-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      gap: 12px;
+    }
+
+    /* Dues visualitzacions */
+
+    .layout-side {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr;
+    }
+
+    /* Una visualització */
+
+    .layout-single {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+    }
+
+    .viz {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .viz>div {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .flourish-embed iframe {
+      width: 100% !important;
+      height: 100% !important;
+      border: none;
+    }
+
+    /* =========================
+       ESTIL ESPECIAL
+       PRIMERA VISUALITZACIÓ
+       ========================= */
+
+    .first-chart-slide {
+      padding: 0px;
+    }
+
+    .first-chart-slide .viz-grid {
+      height: 150%;
+
+      /* JUGA AMB AIXÒ */
+      gap: 0;
+    }
+
+    .first-chart-slide .viz {
+      height: 200%;
+
+      /* JUGA AMB AIXÒ */
+      align-items: stretch;
+    }
+
+    .first-chart-slide .flourish-embed {
+      width: 100% !important;
+      height: 160% !important;
+
+      /* JUGA AMB AIXÒ */
+      display: flex;
+    }
+
+    .first-chart-slide .flourish-embed iframe {
+      width: 100% !important;
+      height: 18% !important;
+
+      /* JUGA AMB AIXÒ */
+      border: none;
+      flex: 1;
+    }
+
+    /*
+    ============================================
+    GUIA RÀPIDA PER AJUSTAR LA PRIMERA GRÀFICA
+    ============================================
+
+    1. MÉS ALTA:
+       92vh -> 95vh -> 100vh
+
+    2. MÉS PETITA:
+       92vh -> 85vh
+
+    3. MÉS MARGE:
+       padding: 8px -> 16px -> 24px
+
+    4. SENSE ESPAIS:
+       gap: 0
+
+    5. SI ES TALLA:
+       baixa height a 88vh o 85vh
+    */
+
+    /* =========================
+       SLIDE FULLSCREEN
+       NOMÉS PER 28964736
+       ========================= */
+
+    .fullscreen-slide {
+      padding: 0;
+    }
+
+    .fullscreen-slide .viz-grid {
+      height: 100vh;
+      gap: 0;
+    }
+
+    .fullscreen-slide .viz {
+      height: 100vh;
+    }
+
+    .fullscreen-slide .flourish-embed,
+    .fullscreen-slide iframe {
+      width: 100% !important;
+      height: 100vh !important;
+    }
+
+    /* =========================
+       ÚLTIMA SLIDE
+       28965093
+       ========================= */
+
+    .last-chart-slide {
+      height: 100vh;
+      padding: 0;
+      display: flex;
+    }
+
+    .last-chart-slide .viz-grid {
+      width: 100%;
+      height: 100vh;
+      display: grid;
+      gap: 0;
+      box-sizing: border-box;
+    }
+
+    .last-chart-slide .layout-single {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      height: 100vh;
+    }
+
+    .last-chart-slide .viz {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .last-chart-slide .viz>div {
+      width: 100%;
+      height: 100%;
+    }
+
+    .last-chart-slide .flourish-embed {
+      width: 100% !important;
+      height: 100% !important;
+      display: flex;
+    }
+
+    .last-chart-slide .flourish-embed iframe {
+      width: 100% !important;
+      height: 100vh !important;
+      border: none;
+      flex: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- =========================
+         PORTADA
+         ========================= -->
+
+    <div class="slide title-slide">
+
+      <h1>PAC 3 - Storytelling</h1>
+
+      <div class="subtitle">
+        A storytelling analysis of hotel demand in Portugal<br>
+        Master Universitari de Ciència de Dades – UOC<br>
+        Visualització de Dades
+      </div>
+
+      <div class="author">
+        Guillem Güell Paule
+      </div>
+
+    </div>
+
+    <!-- =========================
+         SLIDE 1
+         BAR CHART RACE
+         ========================= -->
+
+    <div class="slide chart-slide first-chart-slide">
+
+      <div class="viz-grid layout-single">
+
+        <div class="viz">
+
+          <div
+            class="flourish-embed flourish-bar-chart-race"
+            data-src="visualisation/28962481">
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         SLIDE 2
+         DUES VIZ COSTAT A COSTAT
+         ========================= -->
+
+    <div class="slide chart-slide">
+
+      <div class="viz-grid layout-side">
+
+        <div class="viz">
+
+          <div
+            class="flourish-embed flourish-chart"
+            data-src="visualisation/28963845">
+          </div>
+
+        </div>
+
+        <div class="viz">
+
+          <div
+            class="flourish-embed flourish-chart"
+            data-src="visualisation/28964543">
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         SLIDE 3
+         FULLSCREEN
+         NOMÉS 28964736
+         ========================= -->
+
+    <div class="slide chart-slide last-chart-slide">
+
+      <div class="viz-grid layout-single">
+
+        <div class="viz">
+
+          <div
+            class="flourish-embed flourish-chart"
+            data-src="visualisation/28964736">
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         SLIDE 4
+         DUES VIZ COSTAT A COSTAT
+         ========================= -->
+
+    <div class="slide chart-slide">
+
+      <div class="viz-grid layout-side">
+
+        <div class="viz">
+		  <div
+            class="flourish-embed flourish-chart"
+            data-src="visualisation/28964992">
+          </div>
+
+
+        </div>
+
+        <div class="viz">
+          <div
+            class="flourish-embed flourish-chart"
+            data-src="visualisation/28965036">
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         SLIDE 5
+         ÚLTIMA VISUALITZACIÓ
+         ========================= -->
+
+    <div class="slide chart-slide last-chart-slide">
+
+      <div class="viz-grid layout-single">
+
+        <div class="viz">
+
+          <div
+            class="flourish-embed flourish-chart"
+            data-src="visualisation/28965093">
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         SLIDE FINAL
+         ========================= -->
+
+    <div class="slide title-slide">
+
+      <h1>Thank you</h1>
+
+      <div class="subtitle">
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Flourish -->
+  <script src="https://public.flourish.studio/resources/embed.js"></script>
+
+</body>
+
+</html>
